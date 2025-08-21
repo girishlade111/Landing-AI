@@ -83,28 +83,6 @@ export default function Home() {
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.id}>
                 <SidebarMenuButton
-                  onMouseEnter={() => {
-                    switch (item.id) {
-                      case 'dashboard':
-                        Dashboard.preload();
-                        break;
-                      case 'headline-optimizer':
-                        HeadlineOptimizer.preload();
-                        break;
-                      case 'ad-copy-generator':
-                        AdCopyGenerator.preload();
-                        break;
-                      case 'persuasiveness-score':
-                        PersuasivenessScore.preload();
-                        break;
-                      case 'analytics':
-                        Analytics.preload();
-                        break;
-                      case 'ab-testing':
-                        AbTesting.preload();
-                        break;
-                    }
-                  }}
                   onClick={() => setActiveComponent(item.id as ActiveComponent)}
                   isActive={activeComponent === item.id}
                   tooltip={item.label}
