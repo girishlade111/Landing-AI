@@ -26,12 +26,12 @@ import { Logo } from '@/components/logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import dynamic from 'next/dynamic';
 
-const Dashboard = dynamic(() => import('@/components/dashboard'));
-const HeadlineOptimizer = dynamic(() => import('@/components/headline-optimizer'));
-const AdCopyGenerator = dynamic(() => import('@/components/ad-copy-generator'));
-const PersuasivenessScore = dynamic(() => import('@/components/persuasiveness-score'));
-const Analytics = dynamic(() => import('@/components/analytics'));
-const AbTesting = dynamic(() => import('@/components/ab-testing'));
+const Dashboard = dynamic(() => import('@/components/dashboard'), { ssr: false });
+const HeadlineOptimizer = dynamic(() => import('@/components/headline-optimizer'), { ssr: false });
+const AdCopyGenerator = dynamic(() => import('@/components/ad-copy-generator'), { ssr: false });
+const PersuasivenessScore = dynamic(() => import('@/components/persuasiveness-score'), { ssr: false });
+const Analytics = dynamic(() => import('@/components/analytics'), { ssr: false });
+const AbTesting = dynamic(() => import('@/components/ab-testing'), { ssr: false });
 
 export type ActiveComponent =
   | 'dashboard'
@@ -83,6 +83,28 @@ export default function Home() {
             {menuItems.map((item) => (
               <SidebarMenuItem key={item.id}>
                 <SidebarMenuButton
+                  onMouseEnter={() => {
+                    switch (item.id) {
+                      case 'dashboard':
+                        Dashboard.preload();
+                        break;
+                      case 'headline-optimizer':
+                        HeadlineOptimizer.preload();
+                        break;
+                      case 'ad-copy-generator':
+                        AdCopyGenerator.preload();
+                        break;
+                      case 'persuasiveness-score':
+                        PersuasivenessScore.preload();
+                        break;
+                      case 'analytics':
+                        Analytics.preload();
+                        break;
+                      case 'ab-testing':
+                        AbTesting.preload();
+                        break;
+                    }
+                  }}
                   onClick={() => setActiveComponent(item.id as ActiveComponent)}
                   isActive={activeComponent === item.id}
                   tooltip={item.label}
