@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import {
   SidebarProvider,
   Sidebar,
@@ -26,12 +26,12 @@ import { Logo } from '@/components/logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import dynamic from 'next/dynamic';
 
-const Dashboard = dynamic(() => import('@/components/dashboard'), { ssr: false });
-const HeadlineOptimizer = dynamic(() => import('@/components/headline-optimizer'), { ssr: false });
-const AdCopyGenerator = dynamic(() => import('@/components/ad-copy-generator'), { ssr: false });
-const PersuasivenessScore = dynamic(() => import('@/components/persuasiveness-score'), { ssr: false });
-const Analytics = dynamic(() => import('@/components/analytics'), { ssr: false });
-const AbTesting = dynamic(() => import('@/components/ab-testing'), { ssr: false });
+const Dashboard = dynamic(() => import('@/components/dashboard'));
+const HeadlineOptimizer = dynamic(() => import('@/components/headline-optimizer'));
+const AdCopyGenerator = dynamic(() => import('@/components/ad-copy-generator'));
+const PersuasivenessScore = dynamic(() => import('@/components/persuasiveness-score'));
+const Analytics = dynamic(() => import('@/components/analytics'));
+const AbTesting = dynamic(() => import('@/components/ab-testing'));
 
 export type ActiveComponent =
   | 'dashboard'
@@ -120,7 +120,7 @@ export default function Home() {
       <SidebarInset>
         <div className="p-4 md:p-8 w-full min-h-svh">
             <div className="flex items-center justify-between mb-6">
-                <h1 className="text-2xl md:text-3xl font-bold capitalize text-primary">
+                <h1 className="text-2xl md:text-3xl font-bold capitalize text-foreground">
                     {activeComponent.replace(/-/g, ' ')}
                 </h1>
                 <div className="md:hidden">
