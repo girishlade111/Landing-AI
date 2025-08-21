@@ -1,5 +1,53 @@
-# Firebase Studio
+# LandingAI: Your AI-Powered Marketing Co-Pilot
 
-This is a NextJS starter in Firebase Studio.
+Welcome to **LandingAI**, a powerful web application designed to help you create high-converting landing pages with ease. By leveraging a suite of advanced AI-powered tools, LandingAI empowers you to optimize your marketing copy, analyze its effectiveness, and make data-driven decisions to boost your conversion rates.
 
-To get started, take a look at src/app/page.tsx.
+Stop guessing, and start converting.
+
+## ✨ Features
+
+-   **Headline Optimizer**: Generate dozens of compelling headline variations from a single product description to capture your audience's attention.
+-   **Ad Copy Generator**: Instantly create diverse and persuasive ad copy tailored to your target audience, brand voice, and unique value proposition.
+-   **Persuasiveness Score**: Evaluate your landing page's content against proven marketing best practices and receive an actionable score with concrete recommendations for improvement.
+-   **Modern, Responsive Interface**: A clean, intuitive, and professional user interface built for a seamless experience on any device.
+
+## 🛠️ Built With
+
+LandingAI is built with a modern, robust, and scalable technology stack:
+
+-   [Next.js](https://nextjs.org/) - A leading React framework for building server-rendered applications.
+-   [React](https://react.dev/) - A JavaScript library for building user interfaces.
+-   [TypeScript](https://www.typescriptlang.org/) - A statically typed superset of JavaScript that enhances code quality.
+-   [Tailwind CSS](https://tailwindcss.com/) - A utility-first CSS framework for rapid UI development.
+-   [ShadCN UI](https://ui.shadcn.com/) - A beautifully designed and accessible component library.
+-   [Genkit](https://firebase.google.com/docs/genkit) - A powerful framework for building production-ready AI-powered features.
+
+## 🚀 Getting Started
+
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+Ensure you have Node.js and npm (or yarn/pnpm) installed on your machine.
+
+### Installation & Running the App
+
+1.  **Clone the repository**
+    ```sh
+    git clone https://github.com/your_username_/LandingAI.git
+    ```
+2.  **Install NPM packages**
+    ```sh
+    npm install
+    ```
+3.  **Run the development server**
+    ```sh
+    npm run dev
+    ```
+
+The application will be available at `http://localhost:9002`.
+
+To start the Genkit development server for the AI flows, run:
+```sh
+npm run genkit:dev
+```
