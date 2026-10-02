@@ -34,7 +34,7 @@ Ensure you have Node.js and npm (or yarn/pnpm) installed on your machine.
 
 1.  **Clone the repository**
     ```sh
-    git clone https://github.com/your_username_/LandingAI.git
+    git clone https://github.com/girishlade111/Landing-AI.git
     ```
 2.  **Install NPM packages**
     ```sh
@@ -51,3 +51,21 @@ To start the Genkit development server for the AI flows, run:
 ```sh
 npm run genkit:dev
 ```
+
+## 🔑 Environment Variables
+
+The AI features are powered by Google AI (Gemini). Set your API key before running:
+
+```sh
+GOOGLE_GENAI_API_KEY=your_google_ai_api_key
+```
+
+Without this key the app builds and the landing-page UI loads, but the AI generators (headline optimizer, ad copy generator, persuasiveness score) will not work.
+
+## 📦 Deployment
+
+This app requires server-side rendering/API handling (Next.js server components + Genkit AI flows). Static export is not supported — deploy to a platform with Next.js SSR support (e.g. Netlify, Vercel, Firebase App Hosting) with `GOOGLE_GENAI_API_KEY` set.
+
+## 👤 Author
+
+Built by Girish Lade — [ladestack.in](https://ladestack.in)
